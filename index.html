@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a14">
+<script>try{if(sessionStorage.getItem("wx_nav")==="1"){sessionStorage.removeItem("wx_nav");document.documentElement.classList.add("wx-arr");}}catch(e){}</script>
+<style>.wx-arr::before{content:"";position:fixed;inset:0;z-index:99;background:#060a14;animation:wxarr .4s 1.5s forwards}@keyframes wxarr{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){.wx-arr::before{display:none}}</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Wexford Technologies"><meta property="og:description" content="Sites, landing pages, chatbots e SDR automatizado com preço acessível para pequenas e médias empresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Wexford Technologies | Sites, landing pages e automações para o seu negócio</title>
+<meta name="description" content="Sites, landing pages, chatbots e SDR automatizado com preço acessível para pequenas e médias empresas.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--card:#101828;--line:#22304a;--text:#f5f8ff;--mu:#8b9db8;--cy:#3dd2ff;--bl:#2f7bff;--hd:rgba(6,10,20,.82);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a14;--card:#101828;--line:#22304a;--text:#f5f8ff;--mu:#8b9db8;--cy:#3dd2ff;--bl:#2f7bff;--hd:rgba(6,10,20,.82)}}
+:root[data-theme="dark"]{--bg:#060a14;--card:#101828;--line:#22304a;--text:#f5f8ff;--mu:#8b9db8;--cy:#3dd2ff;--bl:#2f7bff;--hd:rgba(6,10,20,.82)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(85px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);backdrop-filter:blur(12px);z-index:30}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+.brand img{display:block;height:72px;width:auto;max-width:none;object-fit:contain}.brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:640px){header .wrap{height:68px}.brand img{height:54px}}
+.brand small{display:block;font-weight:500;color:var(--cy);font-size:11px;letter-spacing:.18em;margin-top:-4px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cy);color:#04101c;font-weight:700;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(61,210,255,.35)}
+.btn.sm{padding:10px 20px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{box-shadow:none;border-color:var(--cy)}
+.hero{position:relative;overflow:hidden;padding:84px 0 96px;background:radial-gradient(700px 420px at 85% 10%,rgba(47,123,255,.35),transparent 70%),radial-gradient(500px 300px at 0% 100%,rgba(61,210,255,.12),transparent 70%)}
+.hero svg{position:absolute;right:-180px;top:40px;width:640px;max-width:none;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--cy);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;background:rgba(16,24,40,.7)}
+h1{font-size:clamp(38px,7vw,70px);line-height:1.05;margin:22px 0 20px;font-weight:800;letter-spacing:-.02em;max-width:760px}
+h1 em{font-style:normal;color:var(--cy)}
+.lead{color:var(--mu);font-size:clamp(18px,2.2vw,21px);max-width:600px;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+section{padding:84px 0}
+h2{font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin:0 0 14px;letter-spacing:-.015em;font-weight:800;max-width:720px}
+.sub{color:var(--mu);max-width:620px;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{margin:16px 0 8px;font-size:21px}
+.card p{margin:0;color:var(--mu);font-size:16px}
+.ico{width:52px;height:52px;border-radius:14px;background:#0a1222;border:1px solid #1e466e;display:grid;place-items:center}
+.ico svg{width:26px;height:26px;stroke:var(--cy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alt{background:linear-gradient(180deg,transparent,rgba(16,24,40,.6),transparent)}
+.step{position:relative}
+.step b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cy);color:#04101c;font-weight:800}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.why div{border-left:3px solid var(--cy);padding-left:18px}
+.why h3{margin:0 0 6px;font-size:20px}.why p{margin:0;color:var(--mu);font-size:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{color:var(--mu);margin:12px 0 0}
+.final{text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(47,123,255,.4),transparent 70%);border-top:1px solid var(--line)}
+.final h2,.final .sub{margin-left:auto;margin-right:auto}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mu);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center}
+footer a:hover{color:var(--cy)}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.fab svg{width:32px;height:32px;fill:#fff}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media(max-width:640px){.hero{padding:56px 0 72px}.hero svg{right:-300px;opacity:.35}section{padding:60px 0}.nav-cta{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.q{font-size:18px;line-height:1.55;color:var(--text);margin:0 0 22px}
+.q::before{content:"“";display:block;font-size:54px;line-height:.6;color:var(--cy);font-weight:800;margin-bottom:10px}
+.who{display:flex;align-items:center;gap:12px}
+.who i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--bl));display:grid;place-items:center;font-style:normal;font-weight:800;color:#04101c}
+.who b{display:block;font-size:16px}.who span{color:var(--mu);font-size:14px}
+nav{display:flex;gap:18px;margin:0 auto}
+nav a{color:var(--mu);font-size:15px;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+nav a:hover,nav a.on{color:var(--text);border-color:var(--cy)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:12px;width:44px;height:44px;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1100px){.burger{display:flex}.nav-cta{margin-left:auto;margin-right:12px}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 22px 16px}nav.open{display:flex}nav a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}}
+.hero{min-height:min(92vh,860px);display:flex;align-items:center}.hero .wrap{width:100%;transform:translateY(calc(var(--py,0)*-40px));opacity:calc(1 - var(--py,0)*.6)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(61,210,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(61,210,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%);animation:grid 24s linear infinite;pointer-events:none}
+@keyframes grid{to{background-position:0 56px,56px 0}}
+@keyframes up{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero .tag,.hero h1,.hero .lead,.hero .cta{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero h1{animation-delay:.12s;text-shadow:0 0 60px rgba(47,123,255,.35)}.hero .lead{animation-delay:.26s}.hero .cta{animation-delay:.4s}
+.rv{opacity:0;translate:0 34px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;translate:0 0}
+.card{position:relative;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1),transform .25s ease-out,border-color .3s,box-shadow .3s;transition-delay:var(--d,0s)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(61,210,255,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}.card:hover{border-color:#2b6a9c;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ico{transition:transform .3s,box-shadow .3s}.card:hover .ico{transform:translateY(-3px) scale(1.08) rotate(-4deg);box-shadow:0 0 24px rgba(61,210,255,.35)}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}.btn:hover::after{transform:translateX(120%)}.btn:active{transform:scale(.97)}.btn.ghost::after{opacity:.15}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}.fab{animation:pulse 2.4s infinite;transition:transform .2s}.fab:hover{transform:scale(1.08)}
+@media(max-width:640px){.hero{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}.hero .wrap{transform:none!important;opacity:1!important}}
+.hero:not(.has3d) #gl{display:none}
+@media(min-width:1001px){.hero h1{max-width:640px}}
+#servicos{background:radial-gradient(640px 320px at 85% 0,rgba(47,123,255,.14),transparent 70%)}
+.card{background:rgba(16,24,40,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(120,200,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 40px rgba(0,0,0,.25)}
+.mock{max-width:980px;margin:0 auto 48px;perspective:1100px}
+.mock-in{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(120,200,255,.28);background:rgba(16,24,40,.4);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(47,123,255,.3);animation:lev 6s ease-in-out infinite;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.mock-in img{display:block;width:100%;height:auto}
+.mock-in::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(61,210,255,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}.mock-in:hover::after{opacity:1}
+@keyframes lev{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.tl{display:none;position:relative;height:34px;margin:0 0 18px}
+.tl::before{content:"";position:absolute;left:16.66%;right:16.66%;top:16px;height:2px;background:var(--line)}
+.tl i{position:absolute;left:16.66%;width:66.67%;top:16px;height:2px;background:linear-gradient(90deg,var(--cy),var(--bl));transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 14px rgba(61,210,255,.7)}
+.tl span{position:absolute;top:7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.3s}
+.tl span:nth-of-type(1){left:16.66%}.tl span:nth-of-type(2){left:50%}.tl span:nth-of-type(3){left:83.33%}
+.tl span.on{border-color:var(--cy);background:var(--cy);box-shadow:0 0 16px var(--cy)}
+@media(min-width:960px){.tl{display:block}}
+@media(max-width:959px){#como .grid{position:relative;padding-left:30px}#como .grid::before,#como .grid::after{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}#como .grid::after{background:linear-gradient(var(--cy),var(--bl));transform-origin:top;transform:scaleY(var(--p,0));box-shadow:0 0 12px var(--cy)}}
+#como.js .step{transition:filter .5s,scale .5s,box-shadow .5s}#como.js .step:not(.on){filter:brightness(.62) saturate(.6);scale:.97}#como.js .step.on{box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 40px rgba(47,123,255,.22)}
+.mock{max-width:560px}.holo{aspect-ratio:536/547;background:#04101c;--pm:url(assets/images/holo-panels.webp)}
+.holo .hl{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none;display:block;will-change:transform}
+.holo .bg{transform:translate3d(calc(var(--px,0)*-7px),calc(var(--py,0)*-5px),0) scale(1.07)}
+.holo .fg{transform:translate3d(calc(var(--px,0)*4px),calc(var(--py,0)*3px),0) scale(1.07);-webkit-mask-image:radial-gradient(ellipse 46% 58% at 36% 70%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 46% 58% at 36% 70%,#000 50%,transparent 100%)}
+.holo .pn,.holo .gl,.holo .sw{transform:translate3d(calc(var(--px,0)*14px),calc(var(--py,0)*10px),0) scale(1.07);mix-blend-mode:screen}
+.holo .pn{opacity:.5;animation:hfl 5s ease-in-out infinite}.holo .gl{filter:blur(5px) brightness(1.15) saturate(1.2);opacity:.2;animation:hpu 3.4s ease-in-out infinite}
+.holo .sw{background:linear-gradient(100deg,transparent 42%,rgba(190,245,255,.95) 50%,transparent 58%);background-size:260% 100%;-webkit-mask-image:var(--pm);mask-image:var(--pm);-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.5;animation:hsw 4.8s linear infinite}
+.holo .sc{background:repeating-linear-gradient(0deg,rgba(61,210,255,.06) 0 1px,transparent 1px 3px);mix-blend-mode:screen;opacity:.7}
+.holo .vg{background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(2,8,20,.55)),linear-gradient(180deg,rgba(47,123,255,.12),transparent 40%)}
+@keyframes hfl{50%{translate:0 -4px}}@keyframes hpu{0%,100%{opacity:.1}50%{opacity:.34}}@keyframes hsw{from{background-position:130% 0}to{background-position:-30% 0}}
+.hero .wrap{z-index:2}
+.svc-hero{position:relative;margin:-84px 0 56px;overflow:hidden;--h:56.25vw;height:var(--h);background:#04070f}
+.svc-stage{position:absolute;left:50%;top:0;width:max(100%,calc(var(--h)*1.7778));aspect-ratio:1456/819;transform:translateX(-50%);perspective:1400px}
+.svc-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04)}
+.svc-orig,.svc-plate{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;transform:translate3d(var(--px,0px),var(--py,0px),-60px) scale(1.0428);transition:opacity .9s}
+.svc-plate{opacity:0}.svc-hero.live .svc-plate{opacity:1}.svc-hero.live .svc-orig{opacity:0;transition-delay:1s}
+.svc-msgs{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.svc-msg{position:absolute;left:0;top:0;height:auto;max-width:none;opacity:0;transform-origin:50% 50%;will-change:transform,opacity;pointer-events:none;filter:drop-shadow(0 0 14px rgba(61,210,255,.28))}
+.svc-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.svc-hero::before{content:"";position:absolute;inset:0 0 auto;height:12%;background:linear-gradient(var(--bg),transparent);z-index:3;pointer-events:none}
+.svc-hero::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--bg));z-index:3;pointer-events:none}
+@media(max-width:640px){.svc-hero{margin-top:-60px;margin-bottom:36px}}
+.cf{position:relative;max-width:760px;margin:60px auto 0;text-align:left;border-radius:26px;padding:36px;background:rgba(16,24,40,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(120,200,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 70px rgba(0,0,0,.4),0 0 80px rgba(47,123,255,.12)}
+.cf::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;background:linear-gradient(135deg,rgba(61,210,255,.75),transparent 34%,transparent 66%,rgba(47,123,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.85}
+.cf.cf-pre{opacity:0;transform:translateY(28px)}.cf.cf-pre.cf-in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.cf-head{margin-bottom:26px}.cf-tag{display:inline-block;border:1px solid var(--line);color:var(--cy);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(16,24,40,.7)}
+.cf-head h3{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.015em;margin:14px 0 6px}.cf-head p{color:var(--mu);font-size:16px;margin:0}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}.cf-field{display:flex;flex-direction:column;gap:7px;min-width:0}.cf-field.full{grid-column:1/-1}
+.cf-field label{font-size:13px;font-weight:600;color:var(--mu);letter-spacing:.02em;transition:color .25s}.cf-field label b{color:var(--cy)}.cf-field label i{font-style:normal;font-weight:400;opacity:.7}.cf-field:focus-within label{color:var(--text)}
+.cf-ctl{position:relative}
+.cf input,.cf select,.cf textarea{width:100%;display:block;font:inherit;font-size:16px;line-height:1.4;color:var(--text);background:rgba(8,14,28,.72);border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+.cf textarea{min-height:132px;resize:vertical}.cf input::placeholder,.cf textarea::placeholder{color:#5d7394}
+.cf input:hover,.cf select:hover,.cf textarea:hover{border-color:#2d4469}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--cy);background:rgba(10,20,42,.9);box-shadow:0 0 0 4px rgba(61,210,255,.12),0 0 26px rgba(61,210,255,.18)}
+.cf-line{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cy),var(--bl));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1);pointer-events:none}.cf-ctl:focus-within .cf-line{transform:scaleX(1)}
+.cf-sel select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233dd2ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px}.cf-sel select option{background:#0b1426;color:var(--text)}
+.cf-msg{display:none;font-size:13px;line-height:1.35;color:#ff8f9c}.cf-field.err .cf-msg{display:block}.cf-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.cf-count{margin-left:auto;color:#5d7394;font-size:12px;white-space:nowrap}
+.cf-field.err input,.cf-field.err select,.cf-field.err textarea{border-color:#ff6b7a;box-shadow:0 0 0 4px rgba(255,107,122,.1)}.cf-field.err label{color:#ff8f9c}
+.cf-field.ok input,.cf-field.ok select,.cf-field.ok textarea{border-color:rgba(61,210,255,.4)}
+.cf-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.cf-alert{margin-top:20px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;border:1px solid var(--line);background:rgba(8,14,28,.7)}.cf-alert[hidden]{display:none}
+.cf-alert.error{border-color:rgba(255,107,122,.55);background:rgba(255,107,122,.08);color:#ffd5da}.cf-alert.warn{border-color:rgba(255,196,92,.55);background:rgba(255,196,92,.08);color:#ffe9c2}.cf-alert.info{border-color:rgba(61,210,255,.45);color:var(--text)}
+.cf-alt{margin-top:12px}.cf-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#25d366;color:#05210f;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}.cf-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.35)}.cf-wa svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cf-actions{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}.cf-req{color:#5d7394;font-size:13px}.cf-req b{color:var(--cy)}
+.cf-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:15px 34px;border:0;border-radius:999px;background:var(--cy);color:#04101c;font:800 16px/1 Inter,system-ui,sans-serif;letter-spacing:.07em;cursor:pointer;box-shadow:0 10px 34px rgba(61,210,255,.3);transition:transform .15s,box-shadow .2s,opacity .2s}
+.cf-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:cfsh 4.6s ease-in-out infinite}@keyframes cfsh{55%,100%{transform:translateX(120%)}}
+.cf-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 40px rgba(61,210,255,.45)}.cf-btn:active:not(:disabled){transform:scale(.98)}.cf-btn:disabled{cursor:progress;opacity:.8}.cf-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cf-spin{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(4,16,28,.3);border-top-color:#04101c;animation:cfsp .7s linear infinite}.cf-btn.load .cf-spin{display:inline-block}@keyframes cfsp{to{transform:rotate(360deg)}}
+.cf-ok{text-align:center;padding:26px 8px 12px;outline:none}.cf-ok[hidden]{display:none}.cf-ok h3{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:18px 0 8px}.cf-ok p{color:var(--mu);margin:0 0 22px}
+.cf-check svg{width:84px;height:84px;filter:drop-shadow(0 0 18px rgba(61,210,255,.6))}.cf-check circle{fill:rgba(61,210,255,.1);stroke:var(--cy);stroke-width:2;stroke-dasharray:152;stroke-dashoffset:152}.cf-check path{fill:none;stroke:var(--cy);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44}
+.cf-ok.show .cf-check circle{animation:cfd .7s ease-out forwards}.cf-ok.show .cf-check path{animation:cfd .5s .5s ease-out forwards}@keyframes cfd{to{stroke-dashoffset:0}}
+.cf-again{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 24px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}.cf-again:hover{border-color:var(--cy)}
+@media(max-width:640px){.cf{padding:24px 18px;border-radius:22px;margin-top:44px}.cf-grid{grid-template-columns:1fr;gap:16px}.cf-btn{width:100%}.cf-actions{flex-direction:column;align-items:stretch}.cf-req{text-align:center}}
+@media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="#topo"><img src="assets/img/logo-wexford-full.webp" width="720" height="492" alt="Logo da Wexford Technologies"><span>WEXFORD<small>TECHNOLOGIES</small></span></a><nav id="menu" aria-label="Principal"><a href="#topo">Home</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="cases/index.html">Cases de sucesso</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a><a class="nav-m-cta" href="https://wa.me/5519999643611?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Wexford%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a></nav><a class="btn sm nav-cta" href="https://wa.me/5519999643611?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Wexford%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a><button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></header>
+<main id="topo">
+<div class="hero"><canvas id="gl" aria-hidden="true"></canvas><svg id="mt" viewBox="-300 -300 600 600" aria-hidden="true"></svg><div class="wrap">
+<span class="tag">Automação inteligente para empresas</span>
+<h1>Seu negócio atendendo <em>24 horas</em>, sem você precisar estar online.</h1>
+<p class="lead">Criamos sites, landing pages e automações acessíveis para pequenas e médias empresas: chatbots de atendimento, SDR automatizado e muito mais.</p>
+<div class="cta"><a class="btn" href="https://wa.me/5519999643611?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Wexford%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+</div></div>
+
+<section id="servicos"><div class="svc-hero" id="svc-hero" role="img" aria-label="Empresário sobrecarregado com mensagens de clientes chegando ao mesmo tempo no celular e no computador"><div class="svc-stage"><div class="svc-in"><img class="svc-orig" src="assets/img/servicos/servicos-hero.webp" width="1456" height="819" alt="" loading="lazy" decoding="async"><img class="svc-plate" data-src="assets/img/servicos/servicos-hero-plate.webp" width="1456" height="819" alt="" decoding="async"><div class="svc-msgs" aria-hidden="true"></div><canvas class="svc-fx" aria-hidden="true"></canvas></div></div></div><div class="wrap">
+<h2>O que a gente faz pelo seu negócio</h2>
+<p class="sub">Soluções para vender mais e atender melhor, com preço que cabe no orçamento de quem está crescendo.</p>
+
+<div class="grid">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Sites profissionais</h3><p>Sua vitrine na internet: rápida, bonita e perfeita no celular, para passar confiança logo no primeiro acesso.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 15h5"/></svg></div><h3>Landing pages</h3><p>Páginas focadas em uma ação só, feitas para transformar visitantes em contatos e clientes.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></div><h3>Chatbots de atendimento</h3><p>Respostas imediatas no WhatsApp e no Instagram, a qualquer hora, com encaminhamento para uma pessoa quando precisar.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></div><h3>SDR automatizado</h3><p>Qualifica os leads, faz as perguntas certas e entrega para o seu time só quem está pronto para comprar.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><h3>Agendamento automático</h3><p>Clientes marcam horário sozinhos e recebem lembretes por WhatsApp, o que reduz faltas e retrabalho.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>CRM e relatórios</h3><p>Integração com CRM e painéis automáticos para você acompanhar leads, vendas e atendimento em um só lugar.</p></div>
+</div></div></section>
+
+<section class="alt" id="como"><div class="wrap">
+<h2>Como funciona</h2><p class="sub">Um processo simples, sem burocracia e sem termos complicados.</p>
+<div class="tl" aria-hidden="true"><i></i><span></span><span></span><span></span></div>
+<div class="grid">
+<div class="card step"><b>1</b><h3>Conversa rápida</h3><p>Você conta como é o seu negócio e onde estão os maiores gargalos no atendimento e nas vendas.</p></div>
+<div class="card step"><b>2</b><h3>Proposta sob medida</h3><p>Indicamos a solução certa e enviamos um orçamento claro, sem compromisso.</p></div>
+<div class="card step"><b>3</b><h3>Entrega e suporte</h3><p>Colocamos tudo no ar, ensinamos você a usar e seguimos por perto para ajustar o que for preciso.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Por que a Wexford</h2><p class="sub">Tecnologia de verdade, sem complicar e sem pesar no bolso.</p>
+<div class="why">
+<div><h3>Preço acessível</h3><p>Pensado para pequenas e médias empresas, com soluções que cabem no orçamento.</p></div>
+<div><h3>Foco em resultado</h3><p>Cada projeto tem um objetivo claro: mais contatos, mais vendas e menos trabalho manual.</p></div>
+<div><h3>Atendimento próximo</h3><p>Você fala direto com quem desenvolve, pelo WhatsApp, sem intermediários.</p></div>
+</div></div></section>
+
+<section id="depoimentos"><div class="wrap">
+<h2>Quem automatiza sente a diferença</h2><p class="sub">Exemplos ilustrativos do tipo de resultado que buscamos entregar.</p>
+<div class="grid">
+<figure class="card" style="margin:0"><p class="q">Antes eu perdia cliente que chamava à noite. Agora o chatbot responde na hora e eu só entro na conversa quando já está tudo encaminhado.</p><figcaption class="who"><i>M</i><div><b>Mariana C.</b><span>Clínica odontológica</span></div></figcaption></figure>
+<figure class="card" style="margin:0"><p class="q">A landing page ficou rápida e muito bonita no celular. Os contatos pelo WhatsApp começaram a chegar já no primeiro mês de campanha.</p><figcaption class="who"><i>R</i><div><b>Rafael M.</b><span>Loja de roupas online</span></div></figcaption></figure>
+<figure class="card" style="margin:0"><p class="q">O agendamento automático acabou com a bagunça de horários e as faltas diminuíram. O atendimento é próximo e sem enrolação.</p><figcaption class="who"><i>C</i><div><b>Camila S.</b><span>Salão de beleza</span></div></figcaption></figure>
+</div></div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+<h2>Perguntas frequentes</h2><p class="sub">&nbsp;</p>
+<details><summary>Quanto custa um site ou uma automação?</summary><p>Depende do que o seu negócio precisa. Chame no WhatsApp, conte sua ideia e enviamos um orçamento sem compromisso.</p></details>
+<details><summary>O chatbot funciona no WhatsApp e no Instagram?</summary><p>Sim. Configuramos o atendimento automático nos canais que os seus clientes mais usam, com a opção de passar a conversa para uma pessoa.</p></details>
+<details><summary>Preciso entender de tecnologia?</summary><p>Não. Cuidamos da parte técnica e explicamos tudo de forma simples para você usar no dia a dia.</p></details>
+<details><summary>Vocês atendem empresas de qualquer segmento?</summary><p>Atendemos pequenas e médias empresas de vários segmentos, como comércio, serviços, clínicas e profissionais autônomos.</p></details>
+</div></section>
+
+<section class="final" id="contato"><div class="wrap">
+<h2>Pronto para automatizar o seu negócio?</h2>
+<p class="sub">Chame a gente no WhatsApp e peça um orçamento sem compromisso.</p>
+<div class="cta"><a class="btn" href="https://wa.me/5519999643611?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Wexford%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp: (19) 99964-3611</a><a class="btn ghost" href="https://instagram.com/wexfordtechnologies" target="_blank" rel="noopener">@wexfordtechnologies</a></div>
+<div class="cf" id="cf">
+<div class="cf-head"><span class="cf-tag">Fale com a gente</span><h3>Envie sua mensagem</h3><p>Prefere escrever? Preencha o formulário e retornamos o mais rápido possível.</p></div>
+<form class="cf-form" id="contactForm" novalidate aria-label="Formulário de contato" autocomplete="on">
+<div class="cf-grid">
+<div class="cf-field"><label for="cf-nome">Nome completo <b>*</b></label><div class="cf-ctl"><input id="cf-nome" name="nome" type="text" autocomplete="name" maxlength="100" placeholder="Seu nome e sobrenome" required aria-required="true" aria-describedby="cf-nome-m"><span class="cf-line"></span></div><span class="cf-msg" id="cf-nome-m" role="alert"></span></div>
+<div class="cf-field"><label for="cf-empresa">Empresa <i>(opcional)</i></label><div class="cf-ctl"><input id="cf-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" placeholder="Nome da sua empresa" aria-describedby="cf-empresa-m"><span class="cf-line"></span></div><span class="cf-msg" id="cf-empresa-m" role="alert"></span></div>
+<div class="cf-field"><label for="cf-email">E-mail <b>*</b></label><div class="cf-ctl"><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nome@empresa.com.br" required aria-required="true" aria-describedby="cf-email-m"><span class="cf-line"></span></div><span class="cf-msg" id="cf-email-m" role="alert"></span></div>
+<div class="cf-field"><label for="cf-tel">WhatsApp / Telefone <b>*</b></label><div class="cf-ctl"><input id="cf-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(19) 99999-9999" required aria-required="true" aria-describedby="cf-tel-m"><span class="cf-line"></span></div><span class="cf-msg" id="cf-tel-m" role="alert"></span></div>
+<div class="cf-field full"><label for="cf-assunto">Assunto <b>*</b></label><div class="cf-ctl cf-sel"><select id="cf-assunto" name="assunto" required aria-required="true" aria-describedby="cf-assunto-m"><option value="">Selecione um assunto</option><option>Orçamento</option><option>Sites profissionais</option><option>Landing pages</option><option>Chatbots de atendimento</option><option>SDR automatizado</option><option>Agendamento automático</option><option>CRM e relatórios</option><option>Outro assunto</option></select><span class="cf-line"></span></div><span class="cf-msg" id="cf-assunto-m" role="alert"></span></div>
+<div class="cf-field full"><label for="cf-msg">Mensagem <b>*</b></label><div class="cf-ctl"><textarea id="cf-msg" name="mensagem" rows="5" maxlength="1000" placeholder="Conte como podemos ajudar o seu negócio" required aria-required="true" aria-describedby="cf-msg-m"></textarea><span class="cf-line"></span></div><div class="cf-row"><span class="cf-msg" id="cf-msg-m" role="alert"></span><small class="cf-count" id="cf-count" aria-hidden="true">0 / 1000</small></div></div>
+</div>
+<div class="cf-hp" aria-hidden="true"><label for="cf-site">Não preencha este campo</label><input id="cf-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="cf-alert" id="cf-alert" role="alert" aria-live="assertive" hidden></div>
+<div class="cf-actions"><button class="cf-btn" id="cf-btn" type="submit"><span class="cf-bt">ENVIAR MENSAGEM</span><span class="cf-spin" aria-hidden="true"></span></button><small class="cf-req">Campos com <b>*</b> são obrigatórios.</small></div>
+</form>
+<div class="cf-ok" id="cf-ok" tabindex="-1" role="status" hidden><div class="cf-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div><h3>Mensagem enviada!</h3><p>Recebemos suas informações e entraremos em contato em breve.</p><button type="button" class="cf-again" id="cf-again">Enviar outra mensagem</button></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Wexford Technologies. Automatize, simplifique, cresça.</span><span><a href="https://wa.me/5519999643611?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Wexford%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp (19) 99964-3611</a> &nbsp;·&nbsp; <a href="https://instagram.com/wexfordtechnologies" target="_blank" rel="noopener">Instagram</a></span></div></footer>
+<a class="fab" href="https://wa.me/5519999643611?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Wexford%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 20l1.3-4.1A8.5 8.5 0 1 1 8.300 18.800z"/><path d="M9.500 9c0 3 2.500 5.500 5.500 5.500l1.200-1.500-2-1-.8.800c-.8-.4-1.600-1.200-2-2l.8-.8-1-2z" style="fill:#fff;stroke:none"/></svg></a>
+<script>
+(function(){var s=document.getElementById('mt'),h='';for(var i=0;i<20;i++){var t=i/19,a=280*(1-.5*t),b=280*(.16+.3*(1-t));h+='<ellipse rx="'+a.toFixed(1)+'" ry="'+b.toFixed(1)+'" transform="rotate('+(i*7)+')" fill="none" stroke="'+(t<.5?'#3dd2ff':'#2f7bff')+'" stroke-width="1.2" stroke-opacity=".7"/>';}s.innerHTML=h;})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('gl');if(!cv||!window.THREE)return;
+var hero=cv.parentNode,r;
+try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});}catch(e){return;}
+document.getElementById('mt').style.display='none';hero.classList.add('has3d');
+r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=9;
+var g=new THREE.Group();sc.add(g);
+var N=22,i;
+for(i=0;i<N;i++){var t=i/(N-1),a=3.2*(1-.5*t),b=3.2*(.16+.3*(1-t));
+var geo=new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0,0,a,b,0,Math.PI*2).getPoints(120));
+var col=new THREE.Color(0x3dd2ff).lerp(new THREE.Color(0x2f7bff),t);
+var l=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.8,blending:THREE.AdditiveBlending}));
+l.rotation.z=i*7*Math.PI/180;l.rotation.y=t*1.1;g.add(l);}
+var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),new THREE.MeshBasicMaterial({color:0x3dd2ff,wireframe:true,transparent:true,opacity:.9}));g.add(core);
+var n=650,pp=new Float32Array(n*3),sp=new Float32Array(n);
+for(i=0;i<n;i++){pp[i*3]=(Math.random()-.5)*26;pp[i*3+1]=(Math.random()-.5)*14;pp[i*3+2]=(Math.random()-.5)*14;sp[i]=.2+Math.random()*.8;}
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+var P=new THREE.Points(pg,new THREE.PointsMaterial({color:0x7fdcff,size:.07,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(P);
+function rs(){var w=hero.clientWidth,h=hero.clientHeight,wide=w>820,s=wide?1:.72;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();g.position.set(wide?3.6:0,wide?0:-1.6,0);g.scale.set(s,s,s);if(still)draw();}
+var mx=0,my=0,tx=0,ty=0,T=0,on=true;
+window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5;});
+function draw(){T+=.01;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+g.rotation.z=T*.25;g.rotation.y=Math.sin(T*.6)*.5+tx*.9;g.rotation.x=ty*.6+Math.min(window.scrollY,800)/800*.6;
+core.rotation.x=T;core.rotation.y=T*1.3;
+var a=pg.attributes.position.array;for(var k=0;k<n;k++){a[k*3+1]+=sp[k]*.012;if(a[k*3+1]>7)a[k*3+1]=-7;a[k*3]+=Math.sin(T*2+k)*.002;}
+pg.attributes.position.needsUpdate=true;P.rotation.y=T*.06+tx*.3;r.render(sc,cam);}
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+rs();window.addEventListener('resize',rs);
+function loop(){if(on)draw();requestAnimationFrame(loop);}
+if(!still){if('IntersectionObserver' in window){new IntersectionObserver(function(es){on=es[0].isIntersecting;}).observe(hero);}loop();}
+})();
+</script>
+<script>
+(function(){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=[].slice.call(document.querySelectorAll('section h2,section .sub,.card,.mock,.why>div,details,.final .cta'));
+els.forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',(i%3)*.09+'s');});
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var e=x.target;e.classList.add('in');io.unobserve(e);setTimeout(function(){e.style.setProperty('--d','0s');},1300);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e);});}
+if(rm)return;
+var hero=document.querySelector('.hero'),tk=false;
+window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){hero.style.setProperty('--py',Math.min(window.scrollY/600,1));tk=false;});},{passive:true});
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.card,.mock-in').forEach(function(c){
+c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--ry',(x-.5)*10+'deg');c.style.setProperty('--rx',(.5-y)*8+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');});
+c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});}
+})();
+</script>
+<script>
+(function(){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,sec=document.getElementById('como'),steps=[].slice.call(document.querySelectorAll('#como .step')),dots=[].slice.call(document.querySelectorAll('#como .tl span'));
+if(!sec)return;sec.classList.add('js');
+function setP(p){sec.style.setProperty('--p',p);steps.forEach(function(e,i){var o=p>=i/3+.04;e.classList.toggle('on',o);if(dots[i])dots[i].classList.toggle('on',o);});}
+if(rm){setP(1);return;}
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:function(s){window.__hs=s.progress;}});
+ScrollTrigger.create({trigger:'#como .grid',start:'top 80%',end:'bottom 55%',scrub:.5,onUpdate:function(s){setP(s.progress);}});setP(0);}
+else{var tk=0;function f(){tk=0;var h=document.querySelector('.hero').getBoundingClientRect(),g=document.querySelector('#como .grid').getBoundingClientRect();window.__hs=Math.min(1,Math.max(0,-h.top/h.height));setP(Math.min(1,Math.max(0,(window.innerHeight*.8-g.top)/(g.height+window.innerHeight*.25))));}
+window.addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(f);},{passive:true});f();}
+})();
+</script>
+<script>
+(function(){var el=document.getElementById('holo');if(!el)return;
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+var tx=0,ty=0,cx=0,cy=0,lm=0,vis=false,T=0,last=performance.now();
+function cl(v){return Math.max(-1,Math.min(1,v));}
+window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var b=el.getBoundingClientRect();tx=cl((e.clientX-(b.left+b.width/2))/Math.max(b.width,window.innerWidth*.45)*2);ty=cl((e.clientY-(b.top+b.height/2))/Math.max(b.height,window.innerHeight*.45)*2);lm=performance.now();},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{rootMargin:'100px'}).observe(el);else vis=true;
+function loop(n){T+=Math.min(.05,(n-last)/1000);last=n;
+if(vis){if(n-lm>2500){tx=Math.sin(T*.45)*.55;ty=Math.cos(T*.38)*.35;}cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;el.style.setProperty('--px',cx.toFixed(3));el.style.setProperty('--py',cy.toFixed(3));}
+requestAnimationFrame(loop);}
+requestAnimationFrame(loop);})();
+</script>
+<script>
+(function(){
+var hero=document.getElementById('svc-hero');if(!hero)return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var IW=1456,IH=819,META=[{"x":155,"y":60,"w":282,"h":115},{"x":163,"y":195,"w":334,"h":145},{"x":45,"y":355,"w":230,"h":120},{"x":943,"y":8,"w":286,"h":147},{"x":1061,"y":160,"w":299,"h":128},{"x":1105,"y":343,"w":238,"h":117},{"x":1215,"y":483,"w":222,"h":109}],SRC='assets/img/servicos/',U=function(n){return window.__svcUrls?window.__svcUrls[n]:SRC+n;};
+var inn=hero.querySelector('.svc-in'),layer=hero.querySelector('.svc-msgs'),plate=hero.querySelector('.svc-plate'),cv=hero.querySelector('.svc-fx'),cx=cv.getContext('2d'),stage=hero.querySelector('.svc-stage');
+var mob=window.matchMedia('(max-width:700px)').matches,W=1,H=1,dpr=1,vis=false,started=false,loading=false,T=0,last=performance.now(),mx=0,my=0,tx=0,ty=0,lm=0;
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));},rnd=function(a,b){return a+Math.random()*(b-a);},ease=function(x){return 1-Math.pow(1-x,3);};
+var M=[],P=[],glow=[];
+function mkGlow(c){var s=document.createElement('canvas');s.width=s.height=32;var g=s.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba('+c+',1)');r.addColorStop(.4,'rgba('+c+',.45)');r.addColorStop(1,'rgba('+c+',0)');g.fillStyle=r;g.fillRect(0,0,32,32);return s;}
+glow=[mkGlow('90,230,255'),mkGlow('120,160,255'),mkGlow('255,200,120')];
+function size(){W=stage.clientWidth||1;H=W*IH/IW;dpr=Math.min(window.devicePixelRatio||1,mob?1:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+function load(){if(loading)return;loading=true;var n=0,need=META.length+1,ok=function(){if(++n===need)start();};
+plate.addEventListener('load',ok,{once:true});plate.addEventListener('error',function(){},{once:true});plate.src=plate.getAttribute('data-src').indexOf('data:')===0?plate.getAttribute('data-src'):U('servicos-hero-plate.webp');
+META.forEach(function(m,i){var im=new Image();im.onload=ok;im.src=U('msg-'+(i+1)+'.webp');});}
+function hit(m,x,y,w,h2){for(var i=0;i<M.length;i++){var o=M[i];if(o===m||o.wait>0||o.age>=o.life||o.pending||o.k==null)continue;var ot=META[o.k],ox=o.x0,oy=o.y0+o.dy;if(x<ox+ot.w+20&&x+w+20>ox&&y<oy+ot.h+16&&y+h2+16>oy)return true;}return false;}
+function place(m,initial){var k=m.k,mt=META[k];m.el.src=U('msg-'+(k+1)+'.webp');m.el.style.width=(mt.w/IW*100)+'%';m.dy=0;m.ph=rnd(0,6.28);
+if(initial){m.x0=mt.x;m.y0=mt.y;m.age=1.6;}else{var x,y,t=0;do{var left=Math.random()<.5;y=(left?rnd(.05,.42):rnd(.05,.58))*IH;x=left?clamp(rnd(.02,.11)*IW,0,(y>.33*IH?.21:.345)*IW-mt.w):clamp(rnd(y>.3*IH?.74:.65,.82)*IW,0,IW-mt.w-8);}while(hit(m,x,y,mt.w,mt.h)&&++t<14);m.x0=x;m.y0=y;m.age=0;}
+m.side=(m.x0+mt.w/2)<IW/2?-1:1;}
+function spawn(m,initial,k){m.d=rnd(.2,.95);m.sp=rnd(7,16)*(.6+m.d*.8);m.life=initial?rnd(6,16):rnd(10,16);if(initial){m.k=k;m.pending=false;m.wait=0;place(m,true);}else{m.lastK=m.k;m.k=null;m.pending=true;m.wait=rnd(.2,2.4);m.age=0;}}
+function start(){started=true;size();var cnt=mob?5:7;
+for(var i=0;i<cnt;i++){var el=document.createElement('img');el.className='svc-msg';el.alt='';el.setAttribute('aria-hidden','true');el.decoding='async';layer.appendChild(el);var m={el:el};spawn(m,true,i);m.d=[.55,.75,.35,.62,.82,.45,.3][i];M.push(m);}
+for(var j=0;j<(mob?24:46);j++)P.push({x:Math.random(),y:Math.random(),z:Math.random(),v:rnd(.012,.04),s:rnd(.7,1.6),ph:rnd(0,6.28),c:Math.floor(rnd(0,3))});
+requestAnimationFrame(function(){hero.classList.add('live');});}
+function pickFree(self){var vis=M.filter(function(m){return m!==self&&!m.pending&&m.k!=null&&m.wait<=0&&m.age<m.life;}).map(function(m){return m.k;}),free=[];for(var i=0;i<META.length;i++)if(vis.indexOf(i)<0&&i!==self.lastK)free.push(i);if(!free.length)for(var j=0;j<META.length;j++)if(vis.indexOf(j)<0)free.push(j);return free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*META.length);}
+function drawM(dt){var sc=W/IW;
+for(var i=0;i<M.length;i++){var m=M[i];
+if(m.wait>0){m.wait-=dt;m.el.style.opacity=0;continue;}
+if(m.pending){m.k=pickFree(m);m.pending=false;place(m,false);}
+m.age+=dt;m.dy-=m.sp*dt;
+if(m.age>=m.life){spawn(m,false);continue;}
+var en=ease(clamp(m.age/1.5,0,1)),ex=m.age>m.life*.68?1-(m.age-m.life*.68)/(m.life*.32):1,op=clamp(Math.min(en,ex),0,1)*(.62+.38*m.d);
+var off=m.side*IW*.08*(1-en),s=.84+.32*m.d,z=(m.d-.5)*150;
+var px=(m.x0+off+Math.sin(T*.7+m.ph)*5*m.d+mx*(m.d-.25)*26)*sc,py=(m.y0+m.dy+Math.cos(T*.5+m.ph)*3+my*(m.d-.25)*16)*sc;
+m.el.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,'+z.toFixed(0)+'px) scale('+s.toFixed(3)+')';m.el.style.opacity=op.toFixed(3);}}
+function drawP(dt){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+for(var i=0;i<P.length;i++){var p=P[i];p.y-=p.v*dt*(.4+p.z);if(p.y<-.04){p.y=1.04;p.x=Math.random();}
+var tw=.55+.45*Math.sin(T*(1.2+p.z*2)+p.ph),sz=(5+p.z*14)*p.s,x=p.x*W+mx*p.z*22+Math.sin(T*.3+p.ph)*8,y=p.y*H+my*p.z*12;
+cx.globalAlpha=clamp((.25+p.z*.6)*tw,0,1);cx.drawImage(glow[p.c],x-sz/2,y-sz/2,sz,sz);}
+cx.globalAlpha=1;}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+if(vis&&started){T+=dt;if(now-lm>2500){tx=Math.sin(T*.3)*.55;ty=Math.cos(T*.25)*.3;}mx+=(tx-mx)*Math.min(1,dt*3);my+=(ty-my)*Math.min(1,dt*3);
+hero.style.setProperty('--rx',(-my*1.6).toFixed(3)+'deg');hero.style.setProperty('--ry',(mx*2.2).toFixed(3)+'deg');
+plate.style.setProperty('--px',(-mx*9).toFixed(2)+'px');plate.style.setProperty('--py',(-my*6).toFixed(2)+'px');
+drawM(dt);drawP(dt);}
+requestAnimationFrame(frame);}
+window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var b=hero.getBoundingClientRect();if(b.bottom<0||b.top>window.innerHeight)return;tx=clamp((e.clientX/window.innerWidth-.5)*2,-1,1);ty=clamp((e.clientY-b.top)/b.height*2-1,-1,1);lm=performance.now();},{passive:true});
+window.addEventListener('resize',function(){if(started)size();});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)load();},{rootMargin:'400px 0px'}).observe(hero);}else{vis=true;load();}
+document.addEventListener('visibilitychange',function(){last=performance.now();});
+requestAnimationFrame(frame);
+})();
+</script>
+<script src="assets/js/contact-config.js" defer></script>
+<script src="assets/js/contact-form.js" defer></script>
+<script src="assets/js/nav-fx.js" defer></script>
+<script src="assets/js/fx-squares.js" defer></script>
+<script src="assets/js/wexford-audio.js" defer></script>
+</body></html>

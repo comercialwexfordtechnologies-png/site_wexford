@@ -1,0 +1,13 @@
+CASES DE SUCESSO | como preencher os projetos
+
+1. Abra o arquivo  cases/projetos.js  (é o único arquivo que precisa ser editado).
+2. Cada linha entre { } é um card da galeria, na ordem em que aparecem.
+3. Preencha:
+   empresa   -> nome da empresa
+   descricao -> frase curta sobre o projeto
+   url       -> endereço do site, ex.: "https://www.site-do-cliente.com.br"
+   imagem    -> "../assets/images/cases/nome-do-arquivo.webp"
+4. Coloque as imagens (captura da Home do cliente, 1600 x 1000 px, proporção 16:10)
+   na pasta  assets/images/cases/
+5. Enquanto a url estiver vazia (""), o card fica como demonstração e não abre link.
+6. Ao clicar no card central (ou no botão "Visitar site"), o site do cliente abre em nova aba.
