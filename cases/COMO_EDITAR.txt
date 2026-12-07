@@ -1,4 +1,5 @@
 CASES DE SUCESSO | como preencher os projetos
+(A galeria aparece na Home, seção "Cases de sucesso" (index.html#cases).)
 
 1. Abra o arquivo  cases/projetos.js  (é o único arquivo que precisa ser editado).
 2. Cada linha entre { } é um card da galeria, na ordem em que aparecem.
