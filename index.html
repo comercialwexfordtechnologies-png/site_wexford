@@ -417,7 +417,7 @@ requestAnimationFrame(loop);})();
 (function(){
 var hero=document.getElementById('svc-hero');if(!hero)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var IW=1456,IH=819,META=[{"x":155,"y":60,"w":282,"h":115},{"x":163,"y":195,"w":334,"h":145},{"x":45,"y":355,"w":230,"h":120},{"x":943,"y":8,"w":286,"h":147},{"x":1061,"y":160,"w":299,"h":128},{"x":1105,"y":343,"w":238,"h":117},{"x":1215,"y":483,"w":222,"h":109}],SRC='assets/img/servicos/',U=function(n){return window.__svcUrls?window.__svcUrls[n]:SRC+n;};
+var IW=1456,IH=819,META=[{"x":155,"y":60,"w":282,"h":115},{"x":163,"y":195,"w":334,"h":145},{"x":45,"y":355,"w":230,"h":120},{"x":943,"y":8,"w":286,"h":147},{"x":1061,"y":160,"w":299,"h":128},{"x":1105,"y":343,"w":238,"h":117},{"x":1215,"y":483,"w":222,"h":109}],SRC='assets/img/servicos/',U=function(n){return window.__svcUrls?window.__svcUrls[n]:SRC+n+(n==='msg-3.webp'?'?v=3':'');};
 var inn=hero.querySelector('.svc-in'),layer=hero.querySelector('.svc-msgs'),plate=hero.querySelector('.svc-plate'),cv=hero.querySelector('.svc-fx'),cx=cv.getContext('2d'),stage=hero.querySelector('.svc-stage');
 var mob=window.matchMedia('(max-width:700px)').matches,W=1,H=1,dpr=1,vis=false,started=false,loading=false,T=0,last=performance.now(),mx=0,my=0,tx=0,ty=0,lm=0;
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));},rnd=function(a,b){return a+Math.random()*(b-a);},ease=function(x){return 1-Math.pow(1-x,3);};
