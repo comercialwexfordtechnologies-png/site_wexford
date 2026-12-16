@@ -1,5 +1,5 @@
 /* ============================================================
-   CASES DE SUCESSO | dados dos 6 projetos da galeria 3D
+   CASES DE SUCESSO | dados dos 8 projetos da galeria 3D
    ------------------------------------------------------------
    Edite SOMENTE este arquivo para preencher os cases.
    Para cada projeto:
@@ -13,6 +13,9 @@
                  Salve em  assets/images/cases/  e escreva o caminho
                  assim: "../assets/images/cases/cliente-1.webp"
                  deixe "" para mostrar o espaço reservado.
+     tipo      : opcional. Use "logo" quando a imagem for o logotipo do
+                 cliente (PNG/WebP com fundo transparente): o logo aparece
+                 inteiro, centralizado, sem cortes.
    Não use clientes, imagens ou endereços fictícios.
    ============================================================ */
 window.WX_CASES = [
@@ -21,5 +24,7 @@ window.WX_CASES = [
   { empresa: "", descricao: "", url: "", imagem: "" },
   { empresa: "", descricao: "", url: "", imagem: "" },
   { empresa: "", descricao: "", url: "", imagem: "" },
-  { empresa: "", descricao: "", url: "", imagem: "" }
+  { empresa: "", descricao: "", url: "", imagem: "" },
+  { empresa: "Alessandra Corretora de Imóveis", descricao: "", url: "", imagem: "../assets/images/cases/alessandra-corretora-logo.webp", tipo: "logo" },
+  { empresa: "JF Oficina e Troca de Óleo", descricao: "", url: "", imagem: "../assets/images/cases/jf-oficina-logo.webp", tipo: "logo" }
 ];
