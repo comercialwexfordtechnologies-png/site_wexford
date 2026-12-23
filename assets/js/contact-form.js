@@ -31,6 +31,9 @@
     io.observe(box);
   }
 
+  var LABEL = CFG.endpoint ? 'ENVIAR MENSAGEM' : 'ENVIAR PELO WHATSAPP';
+  if (btn && btn.querySelector('.cf-bt')) btn.querySelector('.cf-bt').textContent = LABEL;
+
   /* ---------- contador ---------- */
   function upCount() {
     if (!count || !msg) return;
@@ -113,7 +116,7 @@
     var t = 'Olá! Vim pelo site da Wexford.\n\n' +
       'Nome: ' + o.nome + (o.empresa ? '\nEmpresa: ' + o.empresa : '') +
       '\nE-mail: ' + o.email + '\nTelefone: ' + o.telefone +
-      '\nAssunto: ' + o.assunto + '\n\n' + o.mensagem;
+      '\nAssunto: ' + o.assunto + (window.WX_LEAD && window.WX_LEAD().interesse ? '\nInteresse: ' + window.WX_LEAD().interesse : '') + '\n\n' + o.mensagem;
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   }
   var WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.1A8.5 8.5 0 1 1 8.3 18.8z"/></svg>';
@@ -133,7 +136,7 @@
   function busy(on) {
     btn.disabled = on; btn.classList.toggle('load', on);
     btn.setAttribute('aria-busy', on ? 'true' : 'false');
-    var t = btn.querySelector('.cf-bt'); if (t) t.textContent = on ? 'ENVIANDO...' : 'ENVIAR MENSAGEM';
+    var t = btn.querySelector('.cf-bt'); if (t) t.textContent = on ? 'ENVIANDO...' : LABEL;
   }
 
   /* ---------- envio ---------- */
@@ -152,7 +155,9 @@
 
     var o = data();
     if (!CFG.endpoint) {
-      showAlert('warn', 'O envio pelo formulário está temporariamente indisponível. Sua mensagem não foi enviada, mas você pode mandá-la agora pelo WhatsApp com tudo já preenchido.', true);
+      /* sem endpoint: abre o WhatsApp com tudo preenchido (nunca simula envio) */
+      window.open(waLink(o), '_blank', 'noopener');
+      showAlert('info', 'Abrimos o WhatsApp com a sua mensagem pronta. Falta só tocar em enviar por lá. Se ele não abriu, use o botão abaixo.', true);
       return;
     }
 

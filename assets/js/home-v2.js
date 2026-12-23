@@ -56,6 +56,7 @@
     s.style.width = t[0] + 'px'; s.style.height = t[1] + 'px'; s.style.borderRadius = t[2] + 'px';
     var card = dv.closest('[data-produto]'), real = '';
     if (card && P[card.id.slice(2)]) real = (P[card.id.slice(2)].telas || [])[$$('.dv', card).indexOf(dv)] || '';
+    real = real || dv.getAttribute('data-real') || '';
     if (real) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = real; s.appendChild(im); }
     else {
       var u = d.createElement('div'); u.className = 'ui' + (t[0] < 500 ? ' ph' : '');
@@ -86,12 +87,53 @@
     }
   });
 
+  /* ---------- apresentação dos produtos (dialog) ---------- */
+  function openAp(id) {
+    var ap = d.getElementById(id); if (!ap || !ap.showModal) return;
+    var im = ap.querySelector('.ap-m img'); if (!im.getAttribute('src')) im.src = im.getAttribute('data-src');
+    interest(ap.getAttribute('data-produto')); ap.showModal(); ap.scrollTop = 0;
+  }
+  $$('[data-ap]').forEach(function (b) { b.addEventListener('click', function () { openAp(b.getAttribute('data-ap')); }); });
+  $$('.ap').forEach(function (ap) {
+    var m = ap.querySelector('.ap-m'), im = m.querySelector('img'), cap = ap.querySelector('.ap-c span'), th = $$('.ap-t', ap);
+    ap.querySelector('.ap-x').addEventListener('click', function () { ap.close(); });
+    ap.addEventListener('click', function (e) { if (e.target === ap) ap.close(); });
+    ap.addEventListener('close', function () { m.classList.remove('z'); });
+    m.addEventListener('click', function (e) {
+      var r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (m.classList.toggle('z')) { m.scrollLeft = (m.scrollWidth - r.width) * (e.detail ? x : .5); m.scrollTop = (m.scrollHeight - r.height) * (e.detail ? y : .5); }
+    });
+    function show(b) {
+      th.forEach(function (t) { if (t === b) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      m.classList.remove('z'); m.classList.add('sw'); cap.textContent = b.getAttribute('data-c');
+      var n = new Image(), src = 'assets/img/produtos/' + b.getAttribute('data-k') + '.webp';
+      n.onload = n.onerror = function () { if (b.hasAttribute('aria-current')) { im.src = src; im.alt = ap.getAttribute('data-produto') + ': ' + b.getAttribute('data-c'); m.classList.remove('sw'); } };
+      n.src = src;
+    }
+    th.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+    ap.addEventListener('keydown', function (e) {
+      if (m.classList.contains('z') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      var i = th.findIndex(function (t) { return t.hasAttribute('aria-current'); }), n = th[(i + (e.key === 'ArrowRight' ? 1 : th.length - 1)) % th.length];
+      e.preventDefault(); show(n); if (th.indexOf(d.activeElement) >= 0) n.focus();
+    });
+  });
+
+  /* ---------- produto de interesse -> WhatsApp ---------- */
+  function interest(nm) { /* o botão flutuante passa a citar o último produto que o visitante abriu */
+    var f = d.querySelector('.fab'); if (!nm || !f) return;
+    lead.interesse = nm;
+    f.href = 'https://wa.me/5519999643611?text=' + encodeURIComponent('Olá! Vim pelo site da Wexford e tenho interesse em: ' + nm + '.');
+  }
+  /* campanhas: leva os parâmetros utm_ para as páginas internas */
+  if (/[?&]utm_/.test(location.search)) $$('a[href="imobiliarias.html"],a[href="./"]').forEach(function (a) { a.href = a.getAttribute('href') + location.search; });
+
   /* ---------- intenção -> formulário / CRM ---------- */
-  var lead = { intencao: '', interesse: '' }, sel = d.getElementById('cf-assunto'), msg = d.getElementById('cf-msg');
+  var lead = { intencao: '', interesse: d.body.getAttribute('data-interesse') || '' }, sel = d.getElementById('cf-assunto'), msg = d.getElementById('cf-msg');
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-intent]'); if (!a) return;
     var box = a.closest('[data-produto]');
-    lead.intencao = a.getAttribute('data-intent'); lead.interesse = box ? box.getAttribute('data-produto') : '';
+    lead.intencao = a.getAttribute('data-intent'); var ap = a.closest('.ap'); if (ap) ap.close();
+    if (box) interest(box.getAttribute('data-produto')); else lead.interesse = d.body.getAttribute('data-interesse') || '';
     if (sel) { sel.value = lead.intencao; sel.dispatchEvent(new Event('change')); }
     if (msg && (!msg.value || msg.value === msg.__auto)) {
       msg.value = msg.__auto = lead.interesse ? 'Tenho interesse em: ' + lead.interesse + '. ' : '';
@@ -109,9 +151,13 @@
   /* ---------- entrada suave e profundidade ---------- */
   if (RM) return;
   if ('IntersectionObserver' in window) {
-    var it = $$('.pil,.imo,.pd,.eco-c'), ro = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); setTimeout(function () { x.target.classList.remove('rv', 'in'); }, 1300); } }); }, { threshold: .08 });
+    var it = $$('.pil,.imo,.pd,.emp,.sh,.el li,.eco-c'), ro = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); setTimeout(function () { x.target.classList.remove('rv', 'in'); }, 1300); } }); }, { threshold: .08 });
     it.forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('rv'); ro.observe(e); } });
   }
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.pd-z').forEach(function (z) {
+    z.addEventListener('pointermove', function (e) { var r = z.getBoundingClientRect(); z.style.setProperty('--ty', (((e.clientX - r.left) / r.width - .5) * 5).toFixed(2) + 'deg'); z.style.setProperty('--tx', ((.5 - (e.clientY - r.top) / r.height) * 4).toFixed(2) + 'deg'); });
+    z.addEventListener('pointerleave', function () { z.style.setProperty('--tx', '0deg'); z.style.setProperty('--ty', '0deg'); });
+  });
   var hs = d.querySelector('.hs');
   if (hs && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     var tk = 0; hs.style.transition = 'translate .5s ease-out';

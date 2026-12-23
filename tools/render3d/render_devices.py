@@ -75,7 +75,7 @@ def materials():
         well=mat('well', (.02, .024, .034), .6, .5), pad=mat('pad', (.38, .41, .47), 1, .26),
         scr=mat('scr', (.002, .004, .01), 0, .1, 0, (.05, .22, .62), .55))
 
-def laptop(M, root):
+def laptop(M, root, sh=1.85):
     slab(3.12, 2.16, .13, .11, .035, M['alu'], (0, 0, .055), root)
     slab(2.72, 1.0, .04, .004, .001, M['well'], (0, .36, .111), root)
     rows = [(14, .11), (14, .165), (14, .165), (13, .165), (12, .165)]
@@ -91,10 +91,10 @@ def laptop(M, root):
     slab(.5, .05, .02, .01, .003, M['well'], (0, -1.066, .105), root)
     hinge = empty((0, 1.05, .10), (102 - 0, 0, 0), root)
     slab(2.3, .07, .03, .07, .03, M['well'], (0, .0, 0), hinge)
-    slab(3.12, 2.06, .13, .05, .02, M['alu'], (0, 1.05, -.02), hinge)
-    slab(3.07, 2.01, .11, .006, .002, M['glass'], (0, 1.05, .006), hinge)
-    c = empty((0, 1.065, 0), parent=hinge)
-    return screen(2.96, 1.85, .05, .0105, c, M['scr'])
+    slab(3.12, sh + .21, .13, .05, .02, M["alu"], (0, sh/2 + .125, -.02), hinge)
+    slab(3.07, sh + .16, .11, .006, .002, M["glass"], (0, sh/2 + .125, .006), hinge)
+    c = empty((0, sh/2 + .14, 0), parent=hinge)
+    return screen(2.96, sh, .05, .0105, c, M['scr'])
 
 def monitor(M, root):
     slab(1.35, .95, .1, .05, .02, M['alu'], (0, .15, .025), root)
@@ -156,4 +156,5 @@ def main():
         quads[name] = dict(w=box[2]-box[0], h=box[3]-box[1], quad=[[round(x-box[0], 2), round(y-box[1], 2)] for x, y in q])
         json.dump(quads, open(qf, 'w'), indent=1)
         print(name, box, quads[name], flush=True)
-main()
+if __name__ == "__main__":
+    main()
