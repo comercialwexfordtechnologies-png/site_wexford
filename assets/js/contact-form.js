@@ -4,7 +4,9 @@
    - Validação em tempo real com mensagens em português.
    - Máscara de telefone brasileiro e contador de caracteres.
    - Campo-isca (honeypot) contra robôs.
-   - Envio para o endpoint de assets/js/contact-config.js.
+   - Envio para o CRM Wexford (ou para o endpoint de contact-config.js).
+   - Consentimento obrigatório, limite de links, tempo mínimo e bloqueio
+     de pedido repetido por 24 horas.
    - Nunca simula sucesso: sem endpoint (ou se o envio falhar) avisa
      o visitante e oferece o WhatsApp com a mensagem já preenchida.
    ============================================================ */
@@ -30,6 +32,35 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     io.observe(box);
   }
+
+  /* ---------- destino: CRM Wexford ou endpoint próprio ---------- */
+  var CHAT = window.WX_CHAT || {}, T0 = Date.now();
+  var CRM = !!(CFG.crm && CHAT.supabaseUrl && CHAT.supabaseKey && CHAT.form);
+  var ONLINE = !!window.fetch && (CRM || !!CFG.endpoint);
+  var SERVICO = { 'Sites profissionais': 'Site', 'Chatbots': 'Chatbot', 'Inteligência artificial': 'Chatbot', 'CRMs personalizados': 'CRM', 'Sistemas empresariais': 'CRM', 'Soluções imobiliárias': 'CRM', 'Integrações': 'Automação', 'Automações empresariais': 'Automação' };
+
+  function crmBody(o, repetido) {
+    var l = window.WX_LEAD ? window.WX_LEAD() : {};
+    var utm = Object.keys(l).filter(function (k) { return k.indexOf('utm_') === 0; }).map(function (k) { return k.slice(4) + '=' + l[k]; }).join(', ');
+    var ref = ''; try { ref = d.referrer && new URL(d.referrer).host !== location.host ? new URL(d.referrer).host : ''; } catch (e) {}
+    var topo = ['Origem: formulário do site (' + (d.body.classList.contains('lp') ? 'página Imobiliárias' : 'Home') + ')', 'Assunto: ' + o.assunto];
+    if (l.interesse) topo.push('Interesse: ' + l.interesse);
+    if (utm) topo.push('Campanha: ' + utm.slice(0, 200));
+    if (ref) topo.push('Veio de: ' + ref.slice(0, 80));
+    if (repetido) topo.push('Atenção: este contato já enviou outro pedido nas últimas 24 horas.');
+    return { p_form: CHAT.form, p_nome: o.nome, p_whats: o.telefone, p_email: o.email, p_empresa: o.empresa, p_cidade: '',
+      p_interesse: SERVICO[o.assunto] ? [SERVICO[o.assunto]] : [], p_mensagem: (topo.join('\n') + '\n\n' + o.mensagem).slice(0, 1500), p_consent: $('cf-lgpd').checked };
+  }
+
+  /* ---------- pedido repetido: guarda só códigos, por 24 horas ---------- */
+  var DIA = 864e5;
+  function cod(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+  function envios() { try { return (JSON.parse(localStorage.getItem('wx_envios')) || []).filter(function (e) { return e && Date.now() - e.t < DIA; }); } catch (e) { return []; } }
+  function chaves(o) { var c = cod(o.telefone.replace(/\D/g, '')); return { c: c, p: cod(c + o.assunto + o.mensagem.toLowerCase().replace(/\s+/g, ' ')) }; }
+  function registrar(k) { try { localStorage.setItem('wx_envios', JSON.stringify(envios().concat({ c: k.c, p: k.p, t: Date.now() }).slice(-10))); } catch (e) {} }
+
+  var LABEL = ONLINE ? 'ENVIAR MENSAGEM' : 'ENVIAR PELO WHATSAPP';
+  if (btn && btn.querySelector('.cf-bt')) btn.querySelector('.cf-bt').textContent = LABEL;
 
   /* ---------- contador ---------- */
   function upCount() {
@@ -80,16 +111,18 @@
       if (!v) return 'Escreva sua mensagem.';
       if (v.length < 10) return 'Conte um pouco mais (mínimo de 10 caracteres).';
       return '';
-    }
+    },
+    'cf-lgpd': function (v) { return v ? '' : 'Marque a autorização para enviarmos a sua mensagem.'; }
   };
+  function val(el) { return el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value.trim(); }
   var touched = {};
   function check(id, show) {
     var el = $(id); if (!el) return true;
-    var err = RULES[id](el.value.trim());
+    var err = RULES[id](val(el));
     var f = el.closest('.cf-field'), m = $(id + '-m');
     if (show) {
       f.classList.toggle('err', !!err);
-      f.classList.toggle('ok', !err && !!el.value.trim());
+      f.classList.toggle('ok', !err && !!val(el));
       el.setAttribute('aria-invalid', err ? 'true' : 'false');
       if (m) m.textContent = err;
     }
@@ -97,8 +130,8 @@
   }
   Object.keys(RULES).forEach(function (id) {
     var el = $(id); if (!el) return;
-    el.addEventListener('blur', function () { if (el.value.trim() || touched[id]) { touched[id] = 1; check(id, true); } });
-    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { if (touched[id]) check(id, true); });
+    el.addEventListener('blur', function () { if (val(el) || touched[id]) { touched[id] = 1; check(id, true); } });
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', function () { if (touched[id]) check(id, true); });
   });
 
   /* ---------- avisos ---------- */
@@ -113,7 +146,7 @@
     var t = 'Olá! Vim pelo site da Wexford.\n\n' +
       'Nome: ' + o.nome + (o.empresa ? '\nEmpresa: ' + o.empresa : '') +
       '\nE-mail: ' + o.email + '\nTelefone: ' + o.telefone +
-      '\nAssunto: ' + o.assunto + '\n\n' + o.mensagem;
+      '\nAssunto: ' + o.assunto + (window.WX_LEAD && window.WX_LEAD().interesse ? '\nInteresse: ' + window.WX_LEAD().interesse : '') + '\n\n' + o.mensagem;
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   }
   var WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.1A8.5 8.5 0 1 1 8.3 18.8z"/></svg>';
@@ -133,7 +166,7 @@
   function busy(on) {
     btn.disabled = on; btn.classList.toggle('load', on);
     btn.setAttribute('aria-busy', on ? 'true' : 'false');
-    var t = btn.querySelector('.cf-bt'); if (t) t.textContent = on ? 'ENVIANDO...' : 'ENVIAR MENSAGEM';
+    var t = btn.querySelector('.cf-bt'); if (t) t.textContent = on ? 'ENVIANDO...' : LABEL;
   }
 
   /* ---------- envio ---------- */
@@ -151,33 +184,54 @@
     if (hp && hp.value) return; /* robô: ignora em silêncio */
 
     var o = data();
-    if (!CFG.endpoint) {
-      showAlert('warn', 'O envio pelo formulário está temporariamente indisponível. Sua mensagem não foi enviada, mas você pode mandá-la agora pelo WhatsApp com tudo já preenchido.', true);
+    if ((o.mensagem.match(/https?:\/\/|www\./gi) || []).length > 2) return showAlert('error', 'Para evitar spam, a mensagem aceita no máximo dois links.');
+    if (Date.now() - T0 < 3000) return showAlert('info', 'Só um instante: aguarde alguns segundos e toque em enviar de novo.');
+    if (!ONLINE) {
+      /* sem endpoint: abre o WhatsApp com tudo preenchido (nunca simula envio) */
+      window.open(waLink(o), '_blank', 'noopener');
+      window.dispatchEvent(new CustomEvent('wx:lead', { detail: { canal: 'whatsapp' } }));
+      showAlert('info', 'Abrimos o WhatsApp com a sua mensagem pronta. Falta só tocar em enviar por lá. Se ele não abriu, use o botão abaixo.', true);
       return;
     }
+
+    var k = chaves(o), antes = envios();
+    if (antes.some(function (e) { return e.p === k.p; })) return showAlert('info', 'Já recebemos este mesmo pedido e vamos responder em breve. Se for urgente, fale pelo WhatsApp.', true);
+    var repetido = antes.some(function (e) { return e.c === k.c; });
 
     busy(true);
     var ctl = 'AbortController' in window ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.timeoutMs || 15000);
+    if (window.WX_LEAD) Object.assign(o, window.WX_LEAD()); /* intenção, interesse e UTMs para o CRM */
     o.origem = location.href; o._subject = 'Novo contato pelo site: ' + o.assunto;
     var json = CFG.format !== 'form';
-    fetch(CFG.endpoint, {
+    (CRM ? fetch(CHAT.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/crm_capturar_lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CHAT.supabaseKey, Authorization: 'Bearer ' + CHAT.supabaseKey },
+      body: JSON.stringify(crmBody(o, repetido)),
+      signal: ctl ? ctl.signal : undefined
+    }) : fetch(CFG.endpoint, {
       method: 'POST',
       headers: json ? { 'Content-Type': 'application/json', 'Accept': 'application/json' }
                     : { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
       body: json ? JSON.stringify(o) : new URLSearchParams(o).toString(),
       signal: ctl ? ctl.signal : undefined
+    })).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return CRM ? r.json() : { ok: true };
     }).then(function (r) {
       clearTimeout(to);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (!r || !r.ok) throw new Error((r && r.erro) || 'recusado');
+      registrar(k);
       busy(false);
+      window.dispatchEvent(new CustomEvent('wx:lead', { detail: { canal: 'formulario' } }));
       form.hidden = true;
       ok.hidden = false;
       requestAnimationFrame(function () { ok.classList.add('show'); });
       ok.focus({ preventScroll: true });
-    }).catch(function () {
+    }).catch(function (e) {
       clearTimeout(to);
       busy(false);
+      if (e && e.message === 'muitos_envios') return showAlert('info', 'Recebemos vários pedidos seguidos desta conexão. Aguarde uma hora ou fale agora pelo WhatsApp.', true);
       showAlert('error', 'Não conseguimos enviar sua mensagem agora. Verifique sua conexão e tente de novo, ou envie pelo WhatsApp.', true);
     });
   });
