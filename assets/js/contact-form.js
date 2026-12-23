@@ -157,6 +157,7 @@
     if (!CFG.endpoint) {
       /* sem endpoint: abre o WhatsApp com tudo preenchido (nunca simula envio) */
       window.open(waLink(o), '_blank', 'noopener');
+      window.dispatchEvent(new CustomEvent('wx:lead', { detail: { canal: 'whatsapp' } }));
       showAlert('info', 'Abrimos o WhatsApp com a sua mensagem pronta. Falta só tocar em enviar por lá. Se ele não abriu, use o botão abaixo.', true);
       return;
     }
@@ -177,6 +178,7 @@
       clearTimeout(to);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       busy(false);
+      window.dispatchEvent(new CustomEvent('wx:lead', { detail: { canal: 'formulario' } }));
       form.hidden = true;
       ok.hidden = false;
       requestAnimationFrame(function () { ok.classList.add('show'); });
