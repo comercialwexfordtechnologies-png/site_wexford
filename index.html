@@ -584,14 +584,14 @@ function host(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){r
 function pad(n){return(n<10?'0':'')+n;}
 var BASE=(document.querySelector('script[src$="cases/projetos.js"]')||{}).src||location.href;
 function img(v){v=str(v);if(!v)return'';try{return new URL(v,BASE).href;}catch(e){return'';}}
-var P=DATA.map(function(d,i){return{n:pad(i+1),empresa:str(d.empresa),descricao:str(d.descricao),url:okUrl(d.url),imagem:img(d.imagem),logo:str(d.tipo)==='logo'};});
+var P=DATA.map(function(d,i){return{n:pad(i+1),empresa:str(d.empresa),descricao:str(d.descricao),url:okUrl(d.url),estagio:str(d.estagio),imagem:img(d.imagem),logo:str(d.tipo)==='logo'};});
 var ICON_GO='<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 var ICON_PH='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M7 13h6M7 16h10"/></svg>';
 var cards=[],dots=[];
 P.forEach(function(p,i){
 var c=document.createElement('div');c.className='cx-card';c.setAttribute('role','group');c.setAttribute('aria-roledescription','projeto');c.setAttribute('aria-label','Projeto '+p.n+(p.empresa?': '+p.empresa:' (espaço reservado)'));
 var shot=p.imagem?'<img src="'+esc(p.imagem)+'" alt="'+(p.logo?'Logo da ':'Página inicial do site ')+esc(p.empresa||('do projeto '+p.n))+'" loading="'+(i<3?'eager':'lazy')+'" decoding="async" draggable="false">':'<div class="cx-ph"><span>'+ICON_PH+'</span><b>ESPAÇO RESERVADO</b><small>Imagem da página inicial do cliente<br>16:10 · 1600 × 1000 px</small></div>';
-c.innerHTML='<div class="cx-in"><div class="cx-shot"><div class="cx-bar"><i></i><i></i><i></i><span>'+(p.url?esc(host(p.url)):'URL a cadastrar')+'</span></div><div class="cx-img'+(p.logo&&p.imagem?' logo':'')+'">'+shot+'</div></div><div class="cx-meta"><div><span class="cx-num">PROJETO '+p.n+'</span><h3'+(p.empresa?'':' class="ph"')+'>'+(p.empresa?esc(p.empresa):'Nome da empresa')+'</h3></div><span class="cx-go'+(p.url?' live':'')+'" aria-hidden="true">'+ICON_GO+'</span></div><div class="cx-shade"></div></div>';
+c.innerHTML='<div class="cx-in"><div class="cx-shot"><div class="cx-bar"><i></i><i></i><i></i><span>'+(p.url?esc(host(p.url)):p.estagio?esc(p.estagio):'URL a cadastrar')+'</span></div><div class="cx-img'+(p.logo&&p.imagem?' logo':'')+'">'+shot+'</div></div><div class="cx-meta"><div><span class="cx-num">PROJETO '+p.n+'</span><h3'+(p.empresa?'':' class="ph"')+'>'+(p.empresa?esc(p.empresa):'Nome da empresa')+'</h3></div><span class="cx-go'+(p.url?' live':'')+'" aria-hidden="true">'+ICON_GO+'</span></div><div class="cx-shade"></div></div>';
 if(p.imagem){var im=c.querySelector('img');im.addEventListener('error',function(){im.parentNode.innerHTML='<div class="cx-ph"><span>'+ICON_PH+'</span><b>ESPAÇO RESERVADO</b><small>Imagem não encontrada:<br>'+esc(p.imagem)+'</small></div>';});}
 c.addEventListener('click',function(){if(suppress)return;if(i!==active){go(i);}else open(i);});
 scene.appendChild(c);cards.push({el:c,shade:c.querySelector('.cx-shade'),inn:c.querySelector('.cx-in')});
@@ -608,7 +608,7 @@ function setActive(){var a=idx(target);if(a===active&&info.innerHTML)return;acti
 cards.forEach(function(c,i){c.el.classList.toggle('on',i===a);c.el.setAttribute('aria-current',i===a?'true':'false');});
 dots.forEach(function(d,i){d.setAttribute('aria-current',i===a?'true':'false');});
 var p=P[a];
-info.innerHTML='<div class="cx-fade"><span class="cx-num">PROJETO '+p.n+' DE '+pad(N)+'</span><h3'+(p.empresa?'':' class="ph"')+'>'+(p.empresa?esc(p.empresa):'Nome da empresa')+'</h3><p'+(p.descricao?'':' class="ph"')+'>'+(p.descricao?esc(p.descricao):'Espaço reservado para uma breve descrição do projeto.')+'</p>'+(p.url?'<a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">Visitar site '+ICON_GO.replace('<svg','<svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"')+'</a>':'<span class="btn ghost off" aria-disabled="true">Site em breve</span><span class="cx-hint">Projeto de demonstração: a URL ainda não foi cadastrada.</span>')+'</div>';}
+info.innerHTML='<div class="cx-fade"><span class="cx-num">PROJETO '+p.n+' DE '+pad(N)+'</span><h3'+(p.empresa?'':' class="ph"')+'>'+(p.empresa?esc(p.empresa):'Nome da empresa')+'</h3><p'+(p.descricao?'':' class="ph"')+'>'+(p.descricao?esc(p.descricao):'Espaço reservado para uma breve descrição do projeto.')+'</p>'+(p.url?'<a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">Visitar site '+ICON_GO.replace('<svg','<svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"')+'</a>':'<span class="btn ghost off" aria-disabled="true">Site em breve</span><span class="cx-hint">'+(p.estagio?'Estágio do projeto: '+esc(p.estagio)+'.':'Projeto de demonstração: a URL ainda não foi cadastrada.')+'</span>')+'</div>';}
 
 function layout(dt){
 var cw=cards[0].el.offsetWidth||400,mob=window.innerWidth<700;
