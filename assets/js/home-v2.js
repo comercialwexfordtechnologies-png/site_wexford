@@ -30,13 +30,11 @@
   function pn(h, st) { return '<div class="pn"' + (st ? ' style="' + st + '"' : '') + '>' + h + '</div>'; }
   var chatB = '<div class="bb">' + w(100) + w(64) + '</div><div class="bb me">' + w(100) + w(80) + '</div><div class="bb" style="width:46%">' + w(100) + '</div><div class="bb me" style="width:52%">' + w(100) + '</div>';
   var UI = {
-    gestao: function (t) { return desk(t, grid('1fr 1fr 1fr', '118px 1fr', n(3, function (i) { return pn(w(50) + w(74 - i * 9, 'a') + w(34)); }) + pn(w(26) + AREA, 'grid-column:span 2') + pn(w(60) + RING))); },
     conversa: function (t) { return desk(t, grid('290px 1fr 220px', '', pn(n(6, PERSON), 'gap:26px') + pn(chatB + chatB, 'gap:20px') + pn('<div class="orb" style="width:96px;height:96px;margin:6px auto"></div>' + w(100) + w(70) + w(86, 'a') + w(60)))); },
     imoveis: function (t) { return desk(t, grid('1fr 1fr 1fr', '1fr 1fr', n(6, function (i) { return pn('<div style="flex:1;min-height:0;margin:-22px -22px 2px;overflow:hidden">' + house(i) + '</div>' + w(82) + w(46, 'a')); })), 6); },
     funil: function (t) { return desk(t, grid('repeat(4,1fr)', '', [5, 4, 4, 3].map(function (k, i) { return pn('<i class="a" style="width:' + (76 - i * 8) + '%;opacity:' + (1 - i * .18) + '"></i>' + n(k, pn(PERSON + w(80), 'flex:none;padding:16px'))); }).join('')), 8); },
     resultado: function (t) { return desk(t, grid('1.5fr 1fr', '1.2fr 1fr', pn(w(30) + AREA) + pn(w(50) + n(5, function (i) { return '<i class="' + (i % 2 ? '' : 'a') + '" style="height:26px;width:' + (100 - i * 17) + '%;margin:0 auto"></i>'; }), 'gap:16px') + pn(w(30) + bars([60, 90, 80, 110, 100, 140, 130, 160, 180])) + pn(w(50) + RING)), 6); },
     chat: function (t) { return '<div class="tp"><span>' + t + '</span><i style="width:44px"></i></div>' + n(2, chatB) + '<div class="bb" style="width:auto;margin-top:auto;border-radius:40px">' + w(50) + '</div>'; },
-    agente: function (t) { return '<div class="orb"></div><div style="text-align:center">' + t + '</div>' + chatB + '<div class="bb" style="width:auto;margin-top:auto;border-radius:40px">' + w(50) + '</div>'; },
     imovel: function (t) { return '<div class="tp"><span>' + t + '</span><i style="width:44px"></i></div>' + n(3, function (i) { return pn('<div style="height:134px;margin:-22px -22px 0;overflow:hidden">' + house(i + 1) + '</div>' + w(78) + w(42, 'a')); }); },
     painel: function (t) { return '<div class="tp"><span>' + t + '</span><i style="width:44px"></i></div>' + pn(w(40) + '<div style="height:150px">' + AREA + '</div>') + pn(n(4, PERSON), 'gap:22px') + pn(w(50) + '<div style="height:120px">' + bars([60, 100, 90, 140, 120, 170]) + '</div>'); }
   };
@@ -49,6 +47,55 @@
     var a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, c = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
     return [a / W, c / W, 0, g / W, b / H, e / H, 0, h / H, 0, 0, 1, 0, x0, y0, 0, 1];
   }
+  /* ---------- espelho da Home no notebook e no celular da abertura ----------
+     A tela é composta por camadas: fundo e textos são imagens leves da própria Home
+     (tools/espelho/capturar.js) e a animação 3D é a mesma cena da página, redesenhada
+     no mesmo instante com o enquadramento desktop ou mobile. Nada é carregado de novo. */
+  var MIR = /*ESPELHO*/{"desktop":{"w":1440,"h":900,"z":0.88889,"px":0.62,"hero":[85,1440,730],"g":[3.5,1.4,0.96]},"mobile":{"w":390,"h":813,"z":1,"topo":52,"px":0.8,"hero":[69,390,931.7],"g":[0,-1.199,0.5]}}/*FIM*/, ESP = [], espN = 0, espOn = true, espR, espCam, espT = 0, espL = 0, espQ = 0;
+  function espelho(s, k) {
+    var v = MIR[k], b = d.createElement('div'), c = d.createElement('canvas'), H = window.WX_HERO;
+    b.className = 'mir ' + k; b.style.width = v.w + 'px'; b.style.height = v.h + 'px';
+    if (v.topo) b.style.top = v.topo + 'px';
+    b.style.transform = 'scale(' + v.z + ')';
+    ['fundo', 'frente'].forEach(function (n) {
+      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'assets/img/espelho/' + k + '-' + n + '.webp?v=1'; b.appendChild(im);
+      if (n === 'fundo') b.appendChild(c);
+    });
+    s.appendChild(b);
+    if (!H) return;
+    if (!espR) {
+      try { espR = new THREE.WebGLRenderer({ alpha: true, antialias: true }); } catch (e) { return; }
+      var lado = function (i) { return Math.max.apply(0, Object.keys(MIR).map(function (n) { return Math.round(MIR[n].hero[i] * MIR[n].px); })); };
+      espR.setPixelRatio(1); espR.setSize(lado(1), lado(2), false);
+      espCam = new THREE.PerspectiveCamera(50, 1, .1, 100); espCam.position.z = 9;
+    }
+    c.width = Math.round(v.hero[1] * v.px); c.height = Math.round(v.hero[2] * v.px);
+    c.style.cssText = 'top:' + v.hero[0] + 'px;width:' + v.hero[1] + 'px;height:' + v.hero[2] + 'px';
+    ESP.push({ v: v, c: c, x: c.getContext('2d') });
+    if (!H.espelho) {
+      H.espelho = function () { /* um aparelho por quadro: metade do custo e movimento contínuo */
+        if (!espOn) return;
+        if (RM) return ESP.forEach(espDraw);
+        var t = performance.now(); espT += (Math.min(t - espL, 100) - espT) * .05; espL = t; /* média do tempo entre quadros */
+        if (espQ-- > 0) return;
+        espQ = espT > 22 ? 1 : 0; /* aparelho lento: o espelho atualiza menos e a página continua fluida */
+        espDraw(ESP[espN++ % ESP.length]);
+      };
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { espOn = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(d.querySelector('.hs'));
+    }
+    if (RM) H.draw();
+  }
+  /* a cena é a mesma da página; só o desenho sai numa tela pequena própria, para não copiar a tela cheia */
+  function espDraw(e) {
+    var H = window.WX_HERO, g = H.g, v = e.v, w = e.c.width, h = e.c.height;
+    var x = g.position.x, y = g.position.y, z = g.scale.x, m = H.P.material, sz = m.size, A = espR.domElement;
+    espCam.aspect = v.hero[1] / v.hero[2]; espCam.updateProjectionMatrix();
+    g.position.set(v.g[0], v.g[1], 0); g.scale.set(v.g[2], v.g[2], v.g[2]); m.size = sz * h / A.height;
+    espR.setViewport(0, 0, w, h); espR.render(H.sc, espCam);
+    g.position.set(x, y, 0); g.scale.set(z, z, z); m.size = sz;
+    e.x.clearRect(0, 0, w, h); e.x.drawImage(A, 0, A.height - h, w, h, 0, 0, w, h);
+  }
+
   var P = window.WX_PRODUTOS || {};
   function mount(dv) {
     var k = dv.getAttribute('data-dv'), m = Q[k], t = SIZE[k.split('-')[0]], s = dv.querySelector('.dv-s');
@@ -57,7 +104,9 @@
     var card = dv.closest('[data-produto]'), real = '';
     if (card && P[card.id.slice(2)]) real = (P[card.id.slice(2)].telas || [])[$$('.dv', card).indexOf(dv)] || '';
     real = real || dv.getAttribute('data-real') || '';
-    if (real) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = real; s.appendChild(im); }
+    var esp = dv.getAttribute('data-espelho');
+    if (esp) espelho(s, esp);
+    else if (real) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = real; s.appendChild(im); }
     else {
       var u = d.createElement('div'); u.className = 'ui' + (t[0] < 500 ? ' ph' : '');
       u.innerHTML = UI[dv.getAttribute('data-ui')](dv.getAttribute('data-t') || ''); s.appendChild(u);

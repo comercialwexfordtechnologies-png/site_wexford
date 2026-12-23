@@ -260,7 +260,7 @@ nav a:hover,nav a.on{color:var(--text);border-color:var(--cy)}
 @media(max-width:640px){.wx-mq{padding:16px 0}.mq-it{font-size:14px;letter-spacing:.05em}.mq-sep svg{width:11px;height:11px}.mq-track{animation-duration:70s}}
 @media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
 </style>
-<link rel="stylesheet" href="assets/css/home-v2.css?v=2">
+<link rel="stylesheet" href="assets/css/home-v2.css?v=3">
 </head><body>
 <a class="pul" href="#servicos">Pular para as soluções</a>
 <header><div class="wrap"><a class="brand" href="#topo"><img src="assets/img/logo-wexford-360.webp" width="360" height="246" alt="Logo da Wexford Technologies"><span>WEXFORD<small>TECHNOLOGIES</small></span></a><nav id="menu" aria-label="Principal"><a href="#topo">Home</a><a href="#servicos">Soluções</a><a href="#ecossistema">Ecossistema</a><a href="#como">Como funciona</a><a href="#cases">Cases de sucesso</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a><a class="nav-m-cta" href="#contato" data-intent="Solicitar demonstração">Solicitar demonstração</a></nav><a class="btn sm nav-cta" href="#contato" data-intent="Solicitar demonstração">Solicitar demonstração</a><button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></header>
@@ -272,7 +272,7 @@ nav a:hover,nav a.on{color:var(--text);border-color:var(--cy)}
 <p class="lead">Desenvolvemos sites, CRMs, sistemas personalizados, inteligência artificial e soluções digitais para empresas que querem evoluir.</p>
 <div class="cta"><a class="btn" href="#servicos">Conheça nossas soluções</a><a class="btn ghost" href="#contato" data-intent="Solicitar demonstração">Solicitar demonstração</a></div>
 </div>
-<div class="hs" aria-hidden="true"><div class="dv dv-nb fl" data-dv="notebook-a" data-ui="gestao" data-t="Wexford"><img src="assets/img/devices/notebook-a.webp" width="1299" height="941" alt="" fetchpriority="high" decoding="async"><div class="dv-s"></div></div><div class="dv dv-ph fl b" data-dv="celular-a" data-ui="agente" data-t="Wexford AI"><img src="assets/img/devices/celular-a.webp" width="649" height="1146" alt="" decoding="async"><div class="dv-s"></div></div></div>
+<div class="hs" aria-hidden="true"><div class="dv dv-nb fl" data-dv="notebook-a" data-espelho="desktop"><img src="assets/img/devices/notebook-a.webp" width="1299" height="941" alt="" fetchpriority="high" decoding="async"><div class="dv-s"></div></div><div class="dv dv-ph fl b" data-dv="celular-a" data-espelho="mobile"><img src="assets/img/devices/celular-a.webp" width="649" height="1146" alt="" decoding="async"><div class="dv-s"></div></div></div>
 </div>
 </div></div>
 
@@ -444,12 +444,13 @@ var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAtt
 var P=new THREE.Points(pg,new THREE.PointsMaterial({color:0x7fdcff,size:.07,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(P);
 function rs(){var w=hero.clientWidth,h=hero.clientHeight,wide=w>900,hs=hero.querySelector('.hs'),s=wide?.96:.5;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();g.position.set(wide?Math.min(3.5,cam.aspect*2.05):0,wide?1.4:4.2-8.4*(hs?(hs.offsetTop+hs.offsetParent.offsetTop+hs.offsetHeight*.17)/h:.6),0);g.scale.set(s,s,s);if(still)draw();}
 var mx=0,my=0,tx=0,ty=0,T=0,on=true;
+var api=window.WX_HERO={r:r,sc:sc,g:g,P:P,draw:draw,espelho:null}; /* usado por home-v2.js para espelhar a animação nos aparelhos */
 window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5;});
 function draw(){T+=.01;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
 g.rotation.z=T*.25;g.rotation.y=Math.sin(T*.6)*.5+tx*.9;g.rotation.x=ty*.6+Math.min(window.scrollY,800)/800*.6;
 core.rotation.x=T;core.rotation.y=T*1.3;
 var a=pg.attributes.position.array;for(var k=0;k<n;k++){a[k*3+1]+=sp[k]*.012;if(a[k*3+1]>7)a[k*3+1]=-7;a[k*3]+=Math.sin(T*2+k)*.002;}
-pg.attributes.position.needsUpdate=true;P.rotation.y=T*.06+tx*.3;r.render(sc,cam);}
+pg.attributes.position.needsUpdate=true;P.rotation.y=T*.06+tx*.3;if(api.espelho)api.espelho();r.render(sc,cam);}
 var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 rs();window.addEventListener('resize',rs);
 function loop(){if(on)draw();requestAnimationFrame(loop);}
@@ -680,7 +681,7 @@ requestAnimationFrame(pf);
 <script src="assets/js/cookie-consent.js?v=2" defer></script>
 <script src="assets/js/contact-config.js" defer></script>
 <script src="assets/js/produtos.js?v=3" defer></script>
-<script src="assets/js/home-v2.js?v=2" defer></script>
+<script src="assets/js/home-v2.js?v=3" defer></script>
 <script src="assets/js/contact-form.js?v=3" defer></script>
 <script src="assets/js/nav-fx.js?v=3" defer></script>
 <script src="assets/js/fx-squares.js" defer></script>

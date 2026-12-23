@@ -59,6 +59,12 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .dv-s::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 34%,transparent 34.4%);pointer-events:none}
 .dv-s>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 
+/* espelho da Home (notebook e celular da abertura) */
+.mir{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.mir>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.dv-s:has(.mir.mobile){background:#050810}
+.dv-s:has(.mir.mobile)::before{content:"";position:absolute;z-index:1;top:15px;left:50%;width:104px;height:29px;margin-left:-52px;border-radius:20px;background:#000}
+
 /* interface ilustrativa: sem números nem dados, só a estrutura da tela */
 .ui{position:absolute;inset:0;display:grid;grid-template-columns:210px 1fr;color:#dfe9f7;font:600 25px/1 "Space Grotesk",sans-serif;background:radial-gradient(70% 80% at 80% 0,rgba(var(--a),.16),transparent 70%),#070d1b}
 .ui i{display:block;border-radius:8px;background:rgba(170,195,235,.2);height:14px}
