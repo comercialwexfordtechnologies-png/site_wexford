@@ -159,6 +159,7 @@
     busy(true);
     var ctl = 'AbortController' in window ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.timeoutMs || 15000);
+    if (window.WX_LEAD) Object.assign(o, window.WX_LEAD()); /* intenção, interesse e UTMs para o CRM */
     o.origem = location.href; o._subject = 'Novo contato pelo site: ' + o.assunto;
     var json = CFG.format !== 'form';
     fetch(CFG.endpoint, {

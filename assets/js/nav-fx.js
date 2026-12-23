@@ -412,7 +412,7 @@
   links.forEach(function (a, i) {
     a.style.setProperty('--i', i);
     var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
-    if (samePage(u) && u.hash) { var t = hashTarget(u.hash); if (t) secLinks.push({ a: a, el: t, hash: u.hash }); }
+    if (samePage(u) && u.hash && !a.classList.contains('nav-m-cta')) { var t = hashTarget(u.hash); if (t) secLinks.push({ a: a, el: t, hash: u.hash }); }
   });
   var pageOn = nav ? nav.querySelector('a.on') : null; /* página atual marcada no HTML (ex.: Cases) */
 
