@@ -210,3 +210,10 @@ button.lk{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 @media(max-width:600px){.el{grid-template-columns:minmax(0,1fr)}.el li{padding:18px 0}.lp .cta .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.pd-z img{transform:none!important}}
 footer .fab:hover{color:#fff}
+
+/* WhatsApp à esquerda; o chat (CRM) ocupa o canto direito */
+.fab{right:auto;left:calc(18px + env(safe-area-inset-left,0px))}
+/* consentimento do formulário */
+.cf-lgpd label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;font-weight:400;letter-spacing:0;cursor:pointer}
+.cf .cf-lgpd input{flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;border-radius:6px;accent-color:#00d9ff;cursor:pointer}
+.cf-lgpd a{color:var(--cy);text-decoration:underline;text-underline-offset:3px}
